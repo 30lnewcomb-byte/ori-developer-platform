@@ -43,7 +43,7 @@ function isAllowedDeveloper(userId: string | null) {
   return Boolean(userId && allowed.includes(userId));
 }
 
-async function vmRequest<T>(path: string, key: string, url: string, body?: unknown): Promise<T> {
+async function vmRequest<T>(path: string, key: string, url: string, body?: unknown, timeoutMs = 12_000): Promise<T> {
   const response = await fetch(url + path, {
     method: body === undefined ? "GET" : "POST",
     headers: {
@@ -53,7 +53,7 @@ async function vmRequest<T>(path: string, key: string, url: string, body?: unkno
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     cache: "no-store",
-    signal: AbortSignal.timeout(12_000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   const raw = await response.text();
   let data: unknown = null;
