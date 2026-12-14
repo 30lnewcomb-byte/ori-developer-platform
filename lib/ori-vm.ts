@@ -1,7 +1,15 @@
 import "server-only";
 
-const VM_URL = (process.env.ORI_VM_URL || "https://ori-vm-runtime.onrender.com").trim().replace(/\/$/, "");
+const configuredUrl = (process.env.ORI_VM_URL || "https://ori-vm-runtime.onrender.com").trim().replace(/\/$/, "");
 const VM_API_KEY = process.env.ORI_VM_API_KEY?.trim();
+const VM_URL = (() => {
+  try {
+    const parsed = new URL(configuredUrl);
+    return parsed.protocol === "https:" && !parsed.username && !parsed.password ? parsed.toString().replace(/\/$/, "") : "";
+  } catch {
+    return "";
+  }
+})();
 
 export type OriVmDiagnostics = {
   configured: boolean;
@@ -17,7 +25,7 @@ export type OriVmDiagnostics = {
 
 export async function getOriVmDiagnostics(): Promise<OriVmDiagnostics> {
   const checkedAt = new Date().toISOString();
-  if (!VM_API_KEY) {
+  if (!VM_API_KEY || !VM_URL) {
     return { configured: false, reachable: false, status: "not_configured", checkedAt };
   }
 
