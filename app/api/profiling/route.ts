@@ -19,13 +19,26 @@ function secureBaseUrl(value: string | undefined, fallback: string) {
   } catch { return ""; }
 }
 
-async function fetchProfile(url: string, key: string | undefined) {
+async function fetchProfile(url: string, key: string | undefined, wakePath: string) {
   if (!url || !key?.trim()) return { configured: false, reachable: false, error: "Not configured" };
   try {
+    const deadline = Date.now() + 75_000;
+    let awake = false;
+    while (Date.now() < deadline) {
+      try {
+        const wake = await fetch(url + wakePath, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(12_000),
+        });
+        if (wake.ok) { awake = true; break; }
+      } catch { /* A cold Render instance may need another readiness attempt. */ }
+      await new Promise((resolve) => setTimeout(resolve, 2_000));
+    }
+    if (!awake) return { configured: true, reachable: false, error: "Runtime did not wake before the 75-second deadline" };
     const response = await fetch(url + "/v1/metrics", {
       headers: { Authorization: `Bearer ${key.trim()}`, Accept: "application/json" },
       cache: "no-store",
-      signal: AbortSignal.timeout(12_000),
+      signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) return { configured: true, reachable: false, error: `Runtime returned HTTP ${response.status}` };
     const profile: unknown = await response.json();
@@ -44,8 +57,8 @@ export async function GET() {
   const intelligenceUrl = secureBaseUrl(process.env.ORI_INTELLIGENCE_URL, "https://ori-intelligence-migration.onrender.com");
 
   const [vm, models] = await Promise.all([
-    fetchProfile(vmUrl, process.env.ORI_VM_API_KEY),
-    fetchProfile(intelligenceUrl, process.env.ORI_INTELLIGENCE_API_KEY),
+    fetchProfile(vmUrl, process.env.ORI_VM_API_KEY, "/v1/wake"),
+    fetchProfile(intelligenceUrl, process.env.ORI_INTELLIGENCE_API_KEY, "/health"),
   ]);
 
   return NextResponse.json({
