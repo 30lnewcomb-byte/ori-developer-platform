@@ -29,7 +29,8 @@ function vmConfig() {
   try {
     const parsed = new URL(configuredUrl);
     if (parsed.protocol === "https:" && !parsed.username && !parsed.password) {
-      url = parsed.toString().replace(/\\/$/, "");
+      const normalized = parsed.toString();
+      url = normalized.endsWith("/") ? normalized.slice(0, -1) : normalized;
     }
   } catch { /* Invalid URLs are treated as missing configuration. */ }
   if (!key || !url) throw new Error("VM connection is not configured.");
