@@ -13,6 +13,16 @@ function formatBytes(bytes: number) {
 
 export default async function VmPage() {
   await auth.protect();
+  const { userId } = await auth();
+  const adminIds = (process.env.ORI_DEVELOPER_ADMIN_USER_IDS || "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  if (!userId || !adminIds.includes(userId)) {
+    // The VM is a shared private runtime; do not expose even diagnostics to every signed-up developer.
+    const { notFound } = await import("next/navigation");
+    notFound();
+  }
   const user = await currentUser();
   const identity = user?.firstName || user?.primaryEmailAddress?.emailAddress || "Developer";
   const vm = await getOriVmDiagnostics();
