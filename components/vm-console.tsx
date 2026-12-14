@@ -51,8 +51,8 @@ export default function VmConsole() {
     setBusy(true);
     setError("");
     try {
-      const [s, p, l] = await Promise.all([
-        callVm({ action: "status" }),
+      const s = await callVm({ action: "status" });
+      const [p, l] = await Promise.all([
         callVm({ action: "profile" }),
         callVm({ action: "list", path: ".", recursive: false }),
       ]);
