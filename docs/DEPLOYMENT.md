@@ -62,6 +62,8 @@ At minimum, verify:
 - The Projects page can load its list when the database is configured.
 - Creating a project succeeds only when the database migration is present.
 - An unauthenticated request to `/api/projects` receives HTTP 401.
+- The authenticated `/vm` page reports either a real VM status, a missing server-side key, or an unreachable runtime without leaking credentials.
+- The VM diagnostics request is server-side and read-only; no VM command or file operation is exposed by the Developer Platform.
 - No page presents placeholder Models, Tools, API access, or Activity UI as a working backend capability.
 
 A successful build does not prove that Clerk production configuration or the database is healthy. Check those integrations separately.
