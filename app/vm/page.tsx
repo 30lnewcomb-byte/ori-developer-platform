@@ -1,4 +1,5 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
+import { notFound } from "next/navigation";
 import WorkspaceShell from "../../components/workspace-shell";
 import { getOriVmDiagnostics } from "../../lib/ori-vm";
 
@@ -20,7 +21,6 @@ export default async function VmPage() {
     .filter(Boolean);
   if (!userId || !adminIds.includes(userId)) {
     // The VM is a shared private runtime; do not expose even diagnostics to every signed-up developer.
-    const { notFound } = await import("next/navigation");
     notFound();
   }
   const user = await currentUser();
