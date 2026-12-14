@@ -2205,3 +2205,72 @@ select:focus-visible {
   .vmSummary > div { padding: 13px; }
   .vmSummary span { font-size: 9px; }
 }
+
+/* Admin VM console and combined profiling */
+.vmToolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin-top: 20px; padding: 14px 17px; border: 1px solid var(--line);
+  border-radius: var(--radius-md); background: var(--surface);
+}
+.vmToolbar > div { display: grid; gap: 4px; }
+.vmToolbar strong { color: var(--text); font: 12px var(--font-mono); }
+.vmConsoleGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 18px; margin-top: 20px; align-items: start; }
+.vmPanel, .vmProfileSection {
+  min-width: 0; padding: 20px; border: 1px solid var(--line);
+  border-radius: var(--radius-md); background: var(--surface);
+}
+.vmPanelHeading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+.vmPanelHeading h2 { margin: 5px 0 0; color: var(--text); font-size: 17px; }
+.vmPanelHeading > span:not(.vmStatusPill) { color: var(--text-subtle); font-size: 10px; }
+.vmPanelCopy { margin: -5px 0 18px; color: var(--text-muted); font-size: 12px; line-height: 1.65; }
+.vmPanel label, .vmEditor label { display: block; margin: 12px 0 6px; color: var(--text-muted); font-size: 11px; font-weight: 650; }
+.vmPanel input, .vmPanel textarea, .vmPanel select {
+  width: 100%; min-width: 0; padding: 10px 11px; border: 1px solid var(--line-strong);
+  border-radius: 7px; background: #0d141d; color: var(--text); font: 12px var(--font-mono);
+}
+.vmPanel textarea { resize: vertical; line-height: 1.55; }
+.vmInlineForm { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px; }
+.vmInlineForm label { margin: 0; }
+.vmInlineForm input { min-width: 0; }
+.vmFileList { max-height: 280px; overflow: auto; margin-top: 13px; border: 1px solid var(--line); border-radius: 8px; }
+.vmFileRow { display: grid; width: 100%; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 9px 11px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text-muted); text-align: left; cursor: pointer; }
+.vmFileRow:last-child { border-bottom: 0; }
+.vmFileRow:hover { background: var(--surface-raised); color: var(--text); }
+.vmFileRow code { overflow: hidden; color: var(--text); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.vmFileRow small { color: var(--text-subtle); font-size: 10px; }
+.vmEditor { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.vmEditorActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; margin-top: 10px; }
+.vmResult { margin-top: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; }
+.vmResultHeader { display: flex; justify-content: space-between; gap: 10px; padding: 9px 11px; background: var(--surface-raised); color: var(--text-muted); font-size: 10px; }
+.vmResult pre { max-height: 280px; overflow: auto; margin: 0; padding: 12px; color: var(--text); font: 11px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.vmEmpty { padding: 12px; color: var(--text-subtle); font-size: 11px; }
+.vmProfilePanel { margin-top: 20px; }
+.vmProfileSection { margin-top: 20px; }
+.vmProfileGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; overflow: hidden; margin-top: 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--line); }
+.vmProfileGrid > div { display: grid; min-width: 0; gap: 7px; padding: 14px; background: var(--surface-muted); }
+.vmProfileGrid span { color: var(--text-subtle); font-size: 9px; font-weight: 750; letter-spacing: .07em; }
+.vmProfileGrid strong { color: var(--text); font: 12px var(--font-mono); overflow-wrap: anywhere; }
+.vmSubheading { margin: 20px 0 9px; color: var(--text); font-size: 12px; font-weight: 700; }
+.vmMetricRows { display: grid; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.vmMetricRows > div { display: grid; grid-template-columns: minmax(100px, 1.1fr) repeat(3, minmax(70px, 1fr)); gap: 9px; padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: 10px; }
+.vmMetricRows > div:last-child { border-bottom: 0; }
+.vmMetricRows code { color: var(--text); font-size: 10px; }
+.vmModelGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.vmModelGrid > div { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-muted); }
+.vmModelGrid code { color: var(--text); font-size: 10px; }
+.vmModelLoaded, .vmModelMissing { font-size: 10px; }
+.vmModelLoaded { color: var(--success); }
+.vmModelMissing { color: var(--warning); }
+.vmPrivacyNote { margin: 14px 0 0; color: var(--text-subtle); font-size: 10px; line-height: 1.65; }
+@media (max-width: 900px) {
+  .vmConsoleGrid { grid-template-columns: 1fr; }
+  .vmProfileGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vmModelGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .vmPanel, .vmProfileSection { padding: 14px; }
+  .vmInlineForm { grid-template-columns: 1fr auto; }
+  .vmInlineForm label { grid-column: 1 / -1; }
+  .vmMetricRows > div { grid-template-columns: 1fr 1fr; }
+  .vmToolbar { align-items: flex-start; flex-direction: column; }
+}
