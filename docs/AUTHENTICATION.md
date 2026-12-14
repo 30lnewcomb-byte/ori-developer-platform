@@ -19,11 +19,13 @@ For the current Projects API:
 - The API derives project ownership from the verified server-side Clerk session.
 - The API does not accept an owner ID from the request body.
 
-## VM diagnostics boundary
+## VM control boundary
 
-The `/vm` developer page is read-only. It retrieves the VM's authenticated `/v1/status` response from a server component using `ORI_VM_API_KEY`. The secret is never passed to a client component or returned by a route handler.
+The `/vm` page is an administrator-only control surface. A server-side Route Handler checks the Clerk user ID against `ORI_DEVELOPER_ADMIN_USER_IDS`, enforces same-origin requests, validates every action, and proxies requests to the same VM runtime used by Ori Platform. The VM API key is never sent to the browser.
 
-Configure `ORI_VM_API_KEY` as a server-only Vercel environment variable for the Developer Platform. `ORI_VM_URL` is optional and defaults to the existing Ori VM runtime hostname. The page intentionally does not expose execution, file read/write, wake, or command endpoints. Those operations remain within Ori's own authenticated tool loop and the VM runtime's allowlist.
+The console supports status, workspace listing and reading, explicit file writes, and the existing allow-listed commands (`cat`, `echo`, `ls`, `pwd`, `python`, `python3`). It does not expose shell interpretation, network access, host paths, file deletion, or workspace reset. The VM runtime remains the final enforcement boundary.
+
+Configure `ORI_VM_API_KEY` as a server-only deployment secret. `ORI_VM_URL` is optional and defaults to the current VM runtime hostname.
 
 The VM status response is reduced before rendering. The Developer Platform does not display the absolute workspace path, process user ID, or raw command inventory.
 
@@ -50,3 +52,8 @@ Production Clerk readiness must be verified separately. A public deployment usin
 ## Future API keys
 
 Ori-managed API key issuance, scopes, one-time secret display, rotation, and revocation are not implemented. Do not send a Bearer token expecting the Projects API to accept an Ori API key.
+
+
+## Profiling boundary
+
+The `/profiling` page is restricted to the same explicit administrator allowlist. Its server route reads authenticated aggregate metrics from `/v1/metrics` on Ori VM and Ori Intelligence. Model prompts, generated text, tool arguments, and file contents are not stored in the metrics. Profiles are process-local and reset when a service restarts.
