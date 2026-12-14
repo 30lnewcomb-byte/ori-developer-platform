@@ -43,6 +43,14 @@ const workspaceAreas = [
     detail: "Not connected",
     state: "pending",
   },
+  {
+    number: "06",
+    icon: "▣",
+    name: "VM Runtime",
+    description: "Read-only runtime diagnostics are available in the signed-in workspace when configured.",
+    detail: "Configuration required",
+    state: "setup",
+  },
 ];
 
 const capabilities = [
@@ -164,7 +172,7 @@ export default async function Home() {
           <span className="landingSectionKicker">CURRENT IMPLEMENTATION</span>
           <h2 id="platform-title">Project records are the starting point.</h2>
           <p>
-            The Projects API and owner-scoped interface are implemented. The Neon migration must be applied before project storage is ready. API access and tools are still in development; model and activity data are not connected.
+            The Projects API and owner-scoped interface are implemented. The Neon migration must be applied before project storage is ready. VM runtime diagnostics are read-only and require a server-side connection; execution remains inside Ori's own tool boundary.
           </p>
         </div>
 
