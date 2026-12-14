@@ -61,3 +61,8 @@ After configuring the owned domain and production Clerk instance, redeploy and v
 ## Variables not documented as active app inputs
 
 Doppler-related variables may exist in deployment configuration, but the current application source inspected for this guide does not directly read them. Their sync role and source-of-truth mapping must be verified before treating Doppler as required by the application.
+
+
+## VM diagnostics
+
+The Developer Platform's VM Runtime page performs only an authenticated `GET /v1/status` request from the server. It does not expose VM execution, file access, or write endpoints. Keep `ORI_VM_API_KEY` server-only; never prefix it with `NEXT_PUBLIC_`. The runtime URL must use HTTPS.
