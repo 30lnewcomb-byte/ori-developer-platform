@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const ALLOWED_COMMANDS = new Set(["cat", "echo", "ls", "pwd", "python", "python3"]);
 const MAX_BODY_BYTES = 128_000;
@@ -51,7 +52,7 @@ async function vmRequest<T>(path: string, key: string, url: string, body?: unkno
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     cache: "no-store",
-    signal: AbortSignal.timeout(path === "/v1/wake" ? 75_000 : 45_000),
+    signal: AbortSignal.timeout(12_000),
   });
   const raw = await response.text();
   let data: unknown = null;
@@ -66,7 +67,7 @@ async function wakeVm(key: string, url: string) {
   const response = await fetch(url + "/v1/wake", {
     headers: { Accept: "application/json" },
     cache: "no-store",
-    signal: AbortSignal.timeout(75_000),
+    signal: AbortSignal.timeout(45_000),
   });
   if (!response.ok) throw new Error("The VM runtime could not be woken.");
   const data: unknown = await response.json();
@@ -171,8 +172,8 @@ export async function POST(request: Request) {
       const data = await vmRequest<Record<string, unknown>>("/v1/execute", config.key, config.url, {
         command: payload.command,
         args,
-        timeout_seconds: 20,
-      });
+        timeout_seconds: 10,
+      }, 15_000);
       return NextResponse.json({
         ok: true,
         result: {
