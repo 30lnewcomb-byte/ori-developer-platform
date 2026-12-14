@@ -2085,3 +2085,123 @@ select:focus-visible {
   .systemLoadingBar, .systemLoadingLine { animation: systemPulse 1.5s ease-in-out infinite alternate; }
   @keyframes systemPulse { from { opacity: .55; } to { opacity: 1; } }
 }
+
+
+/* VM runtime diagnostics */
+.vmStatusPill {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.vmStatusPill > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-subtle);
+}
+.vmStatusPill.online {
+  border-color: rgba(121, 201, 161, .35);
+  background: rgba(121, 201, 161, .08);
+  color: var(--success);
+}
+.vmStatusPill.online > span { background: var(--success); }
+.vmStatusPill.offline {
+  border-color: rgba(226, 143, 146, .35);
+  background: rgba(226, 143, 146, .08);
+  color: var(--danger);
+}
+.vmStatusPill.offline > span { background: var(--danger); }
+.vmNotice,
+.vmBoundary,
+.vmUsage {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.vmNotice strong,
+.vmBoundary h2,
+.vmUsage h2 {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 680;
+}
+.vmNotice p,
+.vmBoundary p {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.vmNotice code,
+.vmBoundary code {
+  color: #b8d5fb;
+  overflow-wrap: anywhere;
+}
+.vmSummary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--line);
+}
+.vmSummary > div {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  padding: 18px;
+  background: var(--surface);
+}
+.vmSummary span,
+.vmUsage dt {
+  color: var(--text-subtle);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.vmSummary strong,
+.vmUsage dd {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.vmUsage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.vmUsage h2,
+.vmBoundary h2 { margin: 6px 0 0; }
+.vmUsage dl {
+  display: flex;
+  gap: 32px;
+  margin: 0;
+}
+.vmUsage dl > div { display: grid; gap: 6px; }
+.vmUsage dd { margin: 0; }
+.vmBoundary { margin-top: 22px; }
+.vmBoundary time { font-family: var(--font-mono); font-size: 12px; }
+@media (max-width: 760px) {
+  .vmSummary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vmUsage { display: grid; }
+  .vmUsage dl { flex-wrap: wrap; gap: 22px; }
+}
+@media (max-width: 420px) {
+  .vmSummary > div { padding: 13px; }
+  .vmSummary span { font-size: 9px; }
+}
