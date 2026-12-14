@@ -109,6 +109,7 @@ export async function POST(request: Request) {
   try {
     const action = payload.action;
     if (action === "status") {
+      await wakeVm(config.key, config.url);
       const data = await vmRequest<Record<string, unknown>>("/v1/status", config.key, config.url);
       return NextResponse.json({
         ok: true,
@@ -123,6 +124,7 @@ export async function POST(request: Request) {
       });
     }
     if (action === "profile") {
+      await wakeVm(config.key, config.url);
       return NextResponse.json({ ok: true, profile: await vmRequest("/v1/metrics", config.key, config.url) });
     }
 
