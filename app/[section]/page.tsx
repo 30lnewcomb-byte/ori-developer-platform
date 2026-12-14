@@ -48,7 +48,8 @@ const overviewLinks = [
   { href: "/models", number: "03", title: "Models", description: "Model inventory and runtime connections.", action: "View models", status: "Not connected" },
   { href: "/tools", number: "04", title: "Tools", description: "Tool catalog and permission controls.", action: "View tools", status: "In development" },
   { href: "/activity", number: "05", title: "Activity", description: "Service events and audit history.", action: "View activity", status: "Not connected" },
-  { href: "/vm", number: "06", title: "VM Runtime", description: "Read-only runtime health and workspace usage.", action: "View runtime", status: "Diagnostics" },
+  { href: "/profiling", number: "06", title: "Profiling", description: "Inference performance, model loading, and VM resource profiles.", action: "View profiles", status: "Live metrics" },
+  { href: "/vm", number: "07", title: "VM Runtime", description: "Admin-scoped access to the shared Ori VM workspace and allow-listed execution.", action: "Open runtime", status: "Admin access" },
 ];
 
 const apiExamples = {
@@ -76,7 +77,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
             <div className="overviewStatusCopy"><strong>Workspace setup is in progress</strong><p>The signed-in Projects API is implemented, but project storage requires its database migration. Bearer keys, tools, model services, and activity history are not connected.</p></div>
             <span className="overviewStatusLabel">SETUP REQUIRED</span>
           </section>
-          <div className="overviewSectionHeading"><div><h2>Workspace services</h2><p>Current availability, without hiding unfinished integrations.</p></div><span>6 AREAS</span></div>
+          <div className="overviewSectionHeading"><div><h2>Workspace services</h2><p>Current availability, without hiding unfinished integrations.</p></div><span>7 AREAS</span></div>
           <div className="overviewGrid">
             {overviewLinks.map((item) => <Link className="overviewCard" href={item.href} key={item.href}>
               <div className="overviewCardTop"><span>{item.number}</span><span className="overviewCardStatus">{item.status}</span></div>
