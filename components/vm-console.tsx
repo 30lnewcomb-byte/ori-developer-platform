@@ -156,7 +156,7 @@ export default function VmConsole() {
         <div className="vmPanelHeading"><div><div className="consoleEyebrow">RUNTIME PROFILING</div><h2>VM resource and execution profile</h2></div><span>Since process start</span></div>
         <div className="vmProfileGrid">
           <div><span>PROCESS CPU TIME</span><strong>{typeof processProfile.cpu_seconds === "number" ? processProfile.cpu_seconds + " s" : "—"}</strong></div>
-          <div><span>PROCESS MEMORY</span><strong>{formatBytes(typeof processProfile.memory_bytes === "number" ? processProfile.memory_bytes as number : undefined)}</strong></div>
+          <div><span>CONTAINER MEMORY</span><strong>{formatBytes(typeof processProfile.memory_bytes === "number" ? processProfile.memory_bytes as number : undefined)}</strong></div>
           <div><span>CPU CORES</span><strong>{typeof processProfile.cpu_count === "number" ? processProfile.cpu_count : "—"}</strong></div>
           <div><span>UPTIME</span><strong>{typeof profile?.uptime_seconds === "number" ? Math.round(profile.uptime_seconds as number) + " s" : "—"}</strong></div>
         </div>
