@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 function allowed(userId: string | null) {
   const ids = (process.env.ORI_DEVELOPER_ADMIN_USER_IDS || "")
@@ -22,23 +23,23 @@ function secureBaseUrl(value: string | undefined, fallback: string) {
 async function fetchProfile(url: string, key: string | undefined, wakePath: string) {
   if (!url || !key?.trim()) return { configured: false, reachable: false, error: "Not configured" };
   try {
-    const deadline = Date.now() + 75_000;
+    const deadline = Date.now() + 35_000;
     let awake = false;
     while (Date.now() < deadline) {
       try {
         const wake = await fetch(url + wakePath, {
           cache: "no-store",
-          signal: AbortSignal.timeout(12_000),
+          signal: AbortSignal.timeout(10_000),
         });
         if (wake.ok) { awake = true; break; }
       } catch { /* A cold Render instance may need another readiness attempt. */ }
       await new Promise((resolve) => setTimeout(resolve, 2_000));
     }
-    if (!awake) return { configured: true, reachable: false, error: "Runtime did not wake before the 75-second deadline" };
+    if (!awake) return { configured: true, reachable: false, error: "Runtime did not wake before the 35-second deadline" };
     const response = await fetch(url + "/v1/metrics", {
       headers: { Authorization: `Bearer ${key.trim()}`, Accept: "application/json" },
       cache: "no-store",
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(12_000),
     });
     if (!response.ok) return { configured: true, reachable: false, error: `Runtime returned HTTP ${response.status}` };
     const profile: unknown = await response.json();
