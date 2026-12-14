@@ -14,9 +14,9 @@ function allowed(userId: string | null) {
 function secureBaseUrl(value: string | undefined, fallback: string) {
   try {
     const url = new URL((value || fallback).trim());
-    return url.protocol === "https:" && !url.username && !url.password
-      ? url.toString().replace(/\\/$/, "")
-      : "";
+    if (url.protocol !== "https:" || url.username || url.password) return "";
+    const normalized = url.toString();
+    return normalized.endsWith("/") ? normalized.slice(0, -1) : normalized;
   } catch { return ""; }
 }
 
