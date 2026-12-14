@@ -10,7 +10,7 @@ type WorkspaceShellProps = { activePath: string; title: string; identity: string
 const groups = [
   { label: "BUILD", items: [{ href: "/dashboard", label: "Overview", icon: "⌂" }, { href: "/projects", label: "Projects", icon: "◇" }] },
   { label: "DEVELOP", items: [{ href: "/api", label: "API access", icon: "⌘" }, { href: "/models", label: "Models", icon: "◈" }, { href: "/tools", label: "Tools", icon: "□" }, { href: "/documentation", label: "Documentation", icon: "▤" }] },
-  { label: "OBSERVE & MANAGE", items: [{ href: "/activity", label: "Activity", icon: "◷" }, { href: "/settings", label: "Settings", icon: "⚙" }] },
+  { label: "OBSERVE & MANAGE", items: [{ href: "/activity", label: "Activity", icon: "◷" }, { href: "/vm", label: "VM Runtime", icon: "▣" }, { href: "/settings", label: "Settings", icon: "⚙" }] },
 ];
 
 export default function WorkspaceShell({ activePath, title, identity, children }: WorkspaceShellProps) {
@@ -18,7 +18,10 @@ export default function WorkspaceShell({ activePath, title, identity, children }
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => { setCollapsed(window.localStorage.getItem("ori-sidebar-collapsed") === "true"); }, []);
+  useEffect(() => {
+    try { setCollapsed(window.localStorage.getItem("ori-sidebar-collapsed") === "true"); }
+    catch { setCollapsed(false); }
+  }, []);
   useEffect(() => {
     if (!mobileOpen) return;
     function onKeyDown(event: KeyboardEvent) { if (event.key === "Escape") setMobileOpen(false); }
@@ -29,7 +32,7 @@ export default function WorkspaceShell({ activePath, title, identity, children }
   function toggleCollapsed() {
     setCollapsed((current) => {
       const next = !current;
-      window.localStorage.setItem("ori-sidebar-collapsed", String(next));
+      try { window.localStorage.setItem("ori-sidebar-collapsed", String(next)); } catch { /* Storage can be unavailable in private browsing. */ }
       return next;
     });
   }
