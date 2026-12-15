@@ -21,6 +21,12 @@ Create a local \`.env.local\` file. Do not commit it.
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_replace_me
 CLERK_SECRET_KEY=sk_test_replace_me
 DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
+ORI_DEVELOPER_ADMIN_USER_IDS=user_id_from_clerk
+ORI_VM_API_KEY=server_side_vm_key
+ORI_INTELLIGENCE_API_KEY=server_side_intelligence_key
+# Optional overrides:
+# ORI_VM_URL=https://ori-vm-runtime.onrender.com
+# ORI_INTELLIGENCE_URL=https://ori-intelligence-migration.onrender.com
 \`\`\`
 
 Replace every placeholder with the correct value. Do not include real values in documentation, screenshots, issue reports, or Git commits.
@@ -61,3 +67,12 @@ After configuring the owned domain and production Clerk instance, redeploy and v
 ## Variables not documented as active app inputs
 
 Doppler-related variables may exist in deployment configuration, but the current application source inspected for this guide does not directly read them. Their sync role and source-of-truth mapping must be verified before treating Doppler as required by the application.
+
+
+## VM console and profiling
+
+The VM Runtime page is hidden unless the signed-in Clerk user ID is included in `ORI_DEVELOPER_ADMIN_USER_IDS`. It uses a server-side API proxy to the same VM runtime and API key used by Ori Platform. The console supports status, workspace listing/reading/writing, and only the VM's existing allow-listed commands. It does not expose delete/reset, shells, pipelines, network access, or host filesystem access.
+
+The Profiling page reads authenticated aggregate metrics from both Ori VM and Ori Intelligence. Configure the same server-side runtime credentials used by Ori Platform. All runtime URLs must use HTTPS. Never prefix these secrets with `NEXT_PUBLIC_`.
+
+The private console and profiling routes check the signed-in Clerk user ID on the server. The VM API proxy also checks same-origin requests and validates action names, paths, file sizes, and command arguments. Do not add user IDs or API keys to client-side code.

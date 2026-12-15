@@ -6,12 +6,12 @@ import WorkspaceShell from "../../components/workspace-shell";
 const pages: Record<string, { title: string; subtitle: string; description: string; items: { title: string; description: string; status: string }[] }> = {
   dashboard: {
     title: "Overview", subtitle: "WORKSPACE OVERVIEW",
-    description: "A clear view of your projects and the developer services connected to this workspace.",
+    description: "A current view of the developer workspace, including available tools and integrations still being prepared.",
     items: [
       { title: "Projects", description: "Create and manage project records under your account. Database setup is required before storage is available.", status: "Setup required" },
       { title: "API access", description: "API credentials and project scopes are not available yet.", status: "In development" },
       { title: "Models", description: "No model registry or runtime connection is linked to this workspace yet.", status: "Not connected" },
-      { title: "Tools", description: "The tool catalog and permission controls are not available yet.", status: "In development" },
+      { title: "Tools", description: "The tool catalog and permission controls are not available yet; VM diagnostics are available separately.", status: "In development" },
       { title: "Activity", description: "No service or audit event feed is connected yet.", status: "Not connected" },
     ],
   },
@@ -48,6 +48,8 @@ const overviewLinks = [
   { href: "/models", number: "03", title: "Models", description: "Model inventory and runtime connections.", action: "View models", status: "Not connected" },
   { href: "/tools", number: "04", title: "Tools", description: "Tool catalog and permission controls.", action: "View tools", status: "In development" },
   { href: "/activity", number: "05", title: "Activity", description: "Service events and audit history.", action: "View activity", status: "Not connected" },
+  { href: "/profiling", number: "06", title: "Profiling", description: "Inference performance, model loading, and VM resource profiles.", action: "View profiles", status: "On-demand metrics" },
+  { href: "/vm", number: "07", title: "VM Runtime", description: "Admin-scoped access to the shared Ori VM workspace and allow-listed execution.", action: "Open runtime", status: "Admin access" },
 ];
 
 const apiExamples = {
@@ -75,7 +77,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
             <div className="overviewStatusCopy"><strong>Workspace setup is in progress</strong><p>The signed-in Projects API is implemented, but project storage requires its database migration. Bearer keys, tools, model services, and activity history are not connected.</p></div>
             <span className="overviewStatusLabel">SETUP REQUIRED</span>
           </section>
-          <div className="overviewSectionHeading"><div><h2>Workspace services</h2><p>Current availability, without hiding unfinished integrations.</p></div><span>5 AREAS</span></div>
+          <div className="overviewSectionHeading"><div><h2>Platform areas</h2><p>What is available today, what needs setup, and what is still being built.</p></div><span>7 AREAS</span></div>
           <div className="overviewGrid">
             {overviewLinks.map((item) => <Link className="overviewCard" href={item.href} key={item.href}>
               <div className="overviewCardTop"><span>{item.number}</span><span className="overviewCardStatus">{item.status}</span></div>

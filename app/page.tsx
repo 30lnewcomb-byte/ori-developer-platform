@@ -23,9 +23,9 @@ const workspaceAreas = [
     number: "03",
     icon: "◈",
     name: "Models",
-    description: "No model service is connected to this workspace yet.",
-    detail: "Not connected",
-    state: "pending",
+    description: "Ori Core, Ori Small, and specialist worker status with inference profiling.",
+    detail: "Admin profiling",
+    state: "setup",
   },
   {
     number: "04",
@@ -42,6 +42,22 @@ const workspaceAreas = [
     description: "No API or runtime activity feed is connected yet.",
     detail: "Not connected",
     state: "pending",
+  },
+  {
+    number: "06",
+    icon: "⌁",
+    name: "Profiling",
+    description: "Model inference and VM resource profiles with runtime health.",
+    detail: "Admin profiling",
+    state: "setup",
+  },
+  {
+    number: "07",
+    icon: "▣",
+    name: "VM Runtime",
+    description: "Administrator console for the shared Ori VM workspace and allow-listed execution.",
+    detail: "Admin console",
+    state: "setup",
   },
 ];
 
@@ -63,9 +79,9 @@ const capabilities = [
   {
     number: "03",
     title: "Operational data",
-    text: "Usage, model health, and activity data are not connected to this workspace yet.",
-    status: "Not connected",
-    statusClass: "pending",
+    text: "Authenticated model inference and VM runtime profiles are available to designated administrators.",
+    status: "Admin access",
+    statusClass: "setup",
   },
 ];
 
@@ -110,7 +126,7 @@ export default async function Home() {
             <span>Know what is ready.</span>
           </h1>
           <p className="landingLead">
-            Create and manage project records. The other workspace areas show whether their API, model, tool, and activity integrations are implemented, still in development, or not connected.
+            Create and manage project records. Designated administrators can inspect model performance and access the shared Ori VM through a server-side, policy-checked connection.
           </p>
 
           <div className="landingHeroActions">
@@ -164,7 +180,7 @@ export default async function Home() {
           <span className="landingSectionKicker">CURRENT IMPLEMENTATION</span>
           <h2 id="platform-title">Project records are the starting point.</h2>
           <p>
-            The Projects API and owner-scoped interface are implemented. The Neon migration must be applied before project storage is ready. API access and tools are still in development; model and activity data are not connected.
+            The Projects API and owner-scoped interface are implemented. The Neon migration must be applied before project storage is ready. The private VM console and model profiling use authenticated server-side connections. VM commands remain restricted by the runtime's own policy.
           </p>
         </div>
 

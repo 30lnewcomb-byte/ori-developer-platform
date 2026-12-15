@@ -62,6 +62,9 @@ At minimum, verify:
 - The Projects page can load its list when the database is configured.
 - Creating a project succeeds only when the database migration is present.
 - An unauthenticated request to `/api/projects` receives HTTP 401.
+- The authenticated, administrator-allowlisted `/vm` console can list/read/write workspace files and execute only the documented VM allowlist through its server-side proxy.
+- The authenticated `/profiling` page reports aggregate model and VM runtime metrics without exposing secrets or prompts.
+- The VM diagnostics request is server-side and read-only; no VM command or file operation is exposed by the Developer Platform.
 - No page presents placeholder Models, Tools, API access, or Activity UI as a working backend capability.
 
 A successful build does not prove that Clerk production configuration or the database is healthy. Check those integrations separately.
