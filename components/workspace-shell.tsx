@@ -6,12 +6,32 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 type WorkspaceShellProps = { activePath: string; title: string; identity: string; children: ReactNode };
+type IconName = "overview" | "projects" | "api" | "models" | "tools" | "docs" | "activity" | "profiling" | "runtime" | "settings" | "external";
 
-const groups = [
-  { label: "BUILD", items: [{ href: "/dashboard", label: "Overview", icon: "⌂" }, { href: "/projects", label: "Projects", icon: "◇" }] },
-  { label: "DEVELOP", items: [{ href: "/api", label: "API access", icon: "⌘" }, { href: "/models", label: "Models", icon: "◈" }, { href: "/tools", label: "Tools", icon: "□" }, { href: "/documentation", label: "Documentation", icon: "▤" }] },
-  { label: "OBSERVE & MANAGE", items: [{ href: "/activity", label: "Activity", icon: "◷" }, { href: "/profiling", label: "Profiling", icon: "⌁" }, { href: "/vm", label: "VM Runtime", icon: "▣" }, { href: "/settings", label: "Settings", icon: "⚙" }] },
+const groups: { label: string; items: { href: string; label: string; icon: IconName }[] }[] = [
+  { label: "WORKSPACE", items: [{ href: "/dashboard", label: "Overview", icon: "overview" }, { href: "/projects", label: "Projects", icon: "projects" }] },
+  { label: "DEVELOP", items: [{ href: "/api", label: "API access", icon: "api" }, { href: "/models", label: "Models", icon: "models" }, { href: "/tools", label: "Tools", icon: "tools" }, { href: "/documentation", label: "Documentation", icon: "docs" }] },
+  { label: "OPERATIONS", items: [{ href: "/activity", label: "Activity", icon: "activity" }, { href: "/profiling", label: "Profiling", icon: "profiling" }, { href: "/vm", label: "VM Runtime", icon: "runtime" }] },
+  { label: "ACCOUNT", items: [{ href: "/settings", label: "Settings", icon: "settings" }] },
 ];
+
+function NavIcon({ name }: { name: IconName }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const paths: Record<IconName, ReactNode> = {
+    overview: <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></>,
+    projects: <><path d="M3.5 7.5h6l2 2h9v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" /><path d="M3.5 7.5v-2a2 2 0 0 1 2-2h4l2 2h4" /></>,
+    api: <><path d="m8 7-5 5 5 5" /><path d="m16 7 5 5-5 5" /><path d="m14 4-4 16" /></>,
+    models: <><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z" /><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v9" /></>,
+    tools: <><path d="m14.5 6.5 3-3a4 4 0 0 1-5.3 5.3l-7.4 7.4a2.1 2.1 0 0 0 3 3l7.4-7.4a4 4 0 0 0 5.3-5.3l-3 3z" /></>,
+    docs: <><path d="M6 3.5h8l4 4v13H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z" /><path d="M14 3.5v5h4M8 13h8M8 17h8" /></>,
+    activity: <><path d="M3 12h4l2.2-6 4.1 12 2.1-6H21" /></>,
+    profiling: <><path d="M4 19V5M4 19h17" /><path d="m7 15 3-4 3 2 5-7" /><path d="M18 6h1v1" /></>,
+    runtime: <><rect x="3.5" y="4" width="17" height="6.5" rx="1.5" /><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5" /><path d="M7 7.2h.01M7 16.7h.01M10 7.2h7M10 16.7h7" /></>,
+    settings: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z" /></>,
+    external: <><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" /></>,
+  };
+  return <svg className="workspaceNavIconSvg" viewBox="0 0 24 24" aria-hidden="true" {...common}>{paths[name]}</svg>;
+}
 
 export default function WorkspaceShell({ activePath, title, identity, children }: WorkspaceShellProps) {
   const pathname = usePathname();
@@ -22,6 +42,7 @@ export default function WorkspaceShell({ activePath, title, identity, children }
     try { setCollapsed(window.localStorage.getItem("ori-sidebar-collapsed") === "true"); }
     catch { setCollapsed(false); }
   }, []);
+
   useEffect(() => {
     if (!mobileOpen) return;
     function onKeyDown(event: KeyboardEvent) { if (event.key === "Escape") setMobileOpen(false); }
@@ -29,10 +50,13 @@ export default function WorkspaceShell({ activePath, title, identity, children }
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
+  useEffect(() => { setMobileOpen(false); }, [pathname]);
+
   function toggleCollapsed() {
     setCollapsed((current) => {
       const next = !current;
-      try { window.localStorage.setItem("ori-sidebar-collapsed", String(next)); } catch { /* Storage can be unavailable in private browsing. */ }
+      try { window.localStorage.setItem("ori-sidebar-collapsed", String(next)); }
+      catch { /* Storage can be unavailable in private browsing. */ }
       return next;
     });
   }
@@ -40,6 +64,7 @@ export default function WorkspaceShell({ activePath, title, identity, children }
   const currentPath = pathname || activePath;
   return (
     <main className={collapsed ? "workspaceShell isCollapsed" : "workspaceShell"}>
+      <a className="workspaceSkipLink" href="#workspace-content">Skip to content</a>
       {mobileOpen && <button className="workspaceScrim" type="button" aria-label="Close navigation menu" onClick={() => setMobileOpen(false)} />}
       <aside id="workspace-sidebar" className={mobileOpen ? "workspaceSidebar mobileOpen" : "workspaceSidebar"} aria-label="Developer workspace sidebar">
         <div className="workspaceSidebarHeader">
@@ -47,7 +72,7 @@ export default function WorkspaceShell({ activePath, title, identity, children }
             <span className="workspaceBrandMark">O</span>
             <span className="workspaceBrandCopy">ORI<small>DEVELOPER PLATFORM</small></span>
           </Link>
-          <button className="workspaceCollapseButton" type="button" onClick={toggleCollapsed} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+          <button className="workspaceCollapseButton" type="button" onClick={toggleCollapsed} aria-expanded={!collapsed} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
             <span aria-hidden="true">{collapsed ? "»" : "«"}</span>
           </button>
         </div>
@@ -57,29 +82,41 @@ export default function WorkspaceShell({ activePath, title, identity, children }
               <div className="workspaceNavGroupLabel">{group.label}</div>
               <div className="workspaceNavItems">
                 {group.items.map((item) => {
-                  const active = currentPath === item.href || (item.href !== "/dashboard" && item.href !== "/docs" && currentPath.startsWith(item.href + "/"));
-                  return <Link className={active ? "workspaceNavItem active" : "workspaceNavItem"} href={item.href} key={item.href} aria-current={active ? "page" : undefined} title={collapsed ? item.label : undefined} onClick={() => setMobileOpen(false)}>
-                    <span className="workspaceNavIcon" aria-hidden="true">{item.icon}</span><span className="workspaceNavText">{item.label}</span>
-                  </Link>;
+                  const active = currentPath === item.href || (item.href !== "/dashboard" && currentPath.startsWith(item.href + "/"));
+                  return (
+                    <Link className={active ? "workspaceNavItem active" : "workspaceNavItem"} href={item.href} key={item.href}
+                      aria-current={active ? "page" : undefined} aria-label={collapsed ? item.label : undefined}
+                      title={collapsed ? item.label : undefined} onClick={() => setMobileOpen(false)}>
+                      <span className="workspaceNavIcon"><NavIcon name={item.icon} /></span>
+                      <span className="workspaceNavText">{item.label}</span>
+                    </Link>
+                  );
                 })}
               </div>
             </div>
           ))}
         </nav>
-        <div className="workspaceSidebarBottom"><span className="workspaceEnvironment">SIGNED-IN WORKSPACE</span><span className="workspaceSidebarCaption">Ori · Developer tools</span></div>
+        <div className="workspaceSidebarBottom">
+          <span className="workspaceEnvironment"><span className="workspaceEnvironmentDot" />SIGNED-IN WORKSPACE</span>
+          <span className="workspaceSidebarCaption">Ori · Developer tools</span>
+          <a className="workspaceSidebarGithub" href="https://github.com/30lnewcomb-byte" target="_blank" rel="noopener noreferrer">GitHub profile <NavIcon name="external" /></a>
+        </div>
       </aside>
       <section className="workspaceMain">
         <header className="workspaceTopbar">
           <div className="workspaceTopbarLeft">
-            <button className="workspaceMobileMenu" type="button" aria-label="Open navigation menu" aria-controls="workspace-sidebar" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><span aria-hidden="true">☰</span></button>
-            <div className="workspaceBreadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>{title}</strong></div>
+            <button className="workspaceMobileMenu" type="button" aria-label="Open navigation menu" aria-controls="workspace-sidebar" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
+              <span aria-hidden="true">☰</span>
+            </button>
+            <div className="workspaceBreadcrumb"><span>Developer workspace</span><span className="workspaceBreadcrumbDivider" aria-hidden="true">/</span><strong>{title}</strong></div>
           </div>
           <div className="workspaceIdentity">
-            <Link className="workspaceProductLink" href="https://ori-platform.vercel.app" target="_blank" rel="noreferrer">Open Ori Platform <span aria-hidden="true">↗</span></Link>
-            <span className="workspaceIdentityName">{identity}</span><UserButton />
+            <Link className="workspaceProductLink" href="https://ori-platform.vercel.app" target="_blank" rel="noreferrer">Open Ori Platform <NavIcon name="external" /></Link>
+            <span className="workspaceIdentityName">{identity}</span>
+            <UserButton />
           </div>
         </header>
-        {children}
+        <div id="workspace-content" tabIndex={-1}>{children}</div>
       </section>
     </main>
   );
