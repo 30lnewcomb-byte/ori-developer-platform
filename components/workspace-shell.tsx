@@ -38,6 +38,7 @@ export default function WorkspaceShell({ activePath, title, identity, children }
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const mobileSidebarRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     try { setCollapsed(window.localStorage.getItem("ori-sidebar-collapsed") === "true"); }
@@ -46,11 +47,35 @@ export default function WorkspaceShell({ activePath, title, identity, children }
 
   useEffect(() => {
     if (!mobileOpen) return;
+
+    const sidebar = mobileSidebarRef.current;
+    const firstLink = sidebar?.querySelector<HTMLElement>("a[href], button:not([disabled])");
+    firstLink?.focus();
+
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
-      setMobileOpen(false);
-      mobileMenuButtonRef.current?.focus();
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        mobileMenuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab" || !sidebar) return;
+      const focusable = Array.from(sidebar.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter((element) => element.getClientRects().length > 0);
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
+
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
@@ -70,8 +95,8 @@ export default function WorkspaceShell({ activePath, title, identity, children }
   return (
     <main className={collapsed ? "workspaceShell isCollapsed" : "workspaceShell"}>
       <a className="workspaceSkipLink" href="#workspace-content">Skip to content</a>
-      {mobileOpen && <button className="workspaceScrim" type="button" aria-label="Close navigation menu" onClick={() => setMobileOpen(false)} />}
-      <aside id="workspace-sidebar" className={mobileOpen ? "workspaceSidebar mobileOpen" : "workspaceSidebar"} aria-label="Developer workspace sidebar">
+      {mobileOpen && <button className="workspaceScrim" type="button" aria-label="Close navigation menu" onClick={() => { setMobileOpen(false); mobileMenuButtonRef.current?.focus(); }} />}
+      <aside ref={mobileSidebarRef} id="workspace-sidebar" className={mobileOpen ? "workspaceSidebar mobileOpen" : "workspaceSidebar"} role="dialog" aria-modal={mobileOpen ? true : undefined} aria-label="Developer navigation">
         <div className="workspaceSidebarHeader">
           <Link className="workspaceBrand" href="/dashboard" aria-label="Ori Developer Platform overview">
             <span className="workspaceBrandMark">O</span>

@@ -2893,3 +2893,11 @@ code, pre, kbd, samp, .mono, [data-font="mono"] {
     min-height: 44px;
   }
 }
+
+.workspaceSkipLink:focus-visible {
+  outline: 2px solid #a8ccf5;
+  outline-offset: 4px;
+}
+#workspace-content {
+  scroll-margin-top: 76px;
+}
