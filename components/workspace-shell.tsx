@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { UserButton } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type WorkspaceShellProps = { activePath: string; title: string; identity: string; children: ReactNode };
 type IconName = "overview" | "projects" | "api" | "models" | "tools" | "docs" | "activity" | "profiling" | "runtime" | "settings" | "external";
@@ -37,6 +37,7 @@ export default function WorkspaceShell({ activePath, title, identity, children }
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     try { setCollapsed(window.localStorage.getItem("ori-sidebar-collapsed") === "true"); }
@@ -45,7 +46,11 @@ export default function WorkspaceShell({ activePath, title, identity, children }
 
   useEffect(() => {
     if (!mobileOpen) return;
-    function onKeyDown(event: KeyboardEvent) { if (event.key === "Escape") setMobileOpen(false); }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      mobileMenuButtonRef.current?.focus();
+    }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
@@ -105,7 +110,7 @@ export default function WorkspaceShell({ activePath, title, identity, children }
       <section className="workspaceMain">
         <header className="workspaceTopbar">
           <div className="workspaceTopbarLeft">
-            <button className="workspaceMobileMenu" type="button" aria-label="Open navigation menu" aria-controls="workspace-sidebar" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
+            <button ref={mobileMenuButtonRef} className="workspaceMobileMenu" type="button" aria-label="Open navigation menu" aria-controls="workspace-sidebar" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
               <span aria-hidden="true">☰</span>
             </button>
             <div className="workspaceBreadcrumb"><span>Developer workspace</span><span className="workspaceBreadcrumbDivider" aria-hidden="true">/</span><strong>{title}</strong></div>

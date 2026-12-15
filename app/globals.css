@@ -1482,8 +1482,8 @@ select:focus-visible {
 }
 .workspaceCollapseButton {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   flex: none;
   place-items: center;
   border: 1px solid transparent;
@@ -1507,7 +1507,7 @@ select:focus-visible {
 .workspaceNavItems { display: grid; gap: 3px; }
 .workspaceNavItem {
   display: flex;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   gap: 12px;
   padding: 0 10px;
@@ -1559,7 +1559,7 @@ select:focus-visible {
 .workspaceBreadcrumb { color: #8291a4; font-size: 11px; }
 .workspaceBreadcrumb span { padding: 0 8px; color: #536275; }
 .workspaceIdentity { display: flex; align-items: center; gap: 12px; color: #b3c0ce; font-size: 11px; }
-.workspaceMobileMenu { display: none; width: 38px; height: 38px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; background: #131d28; color: #dbe6f2; cursor: pointer; font-size: 17px; }
+.workspaceMobileMenu { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; background: #131d28; color: #dbe6f2; cursor: pointer; font-size: 17px; }
 .workspaceScrim { display: none; }
 .workspaceShell .consoleContent { padding-top: 42px; }
 .workspaceShell.isCollapsed .workspaceSidebar { padding-right: 9px; padding-left: 9px; }
@@ -1586,10 +1586,17 @@ select:focus-visible {
     width: min(290px, calc(100vw - 54px));
     height: 100dvh;
     transform: translateX(-105%);
-    transition: transform .2s ease;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .2s ease, visibility 0s linear .2s;
     box-shadow: 18px 0 50px rgba(0,0,0,.3);
   }
-  .workspaceSidebar.mobileOpen { transform: translateX(0); }
+  .workspaceSidebar.mobileOpen {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform .2s ease, visibility 0s;
+  }
   .workspaceSidebarHeader { justify-content: space-between !important; padding: 0 3px 13px 5px !important; }
   .workspaceBrandCopy,
   .workspaceNavGroupLabel,
@@ -2865,5 +2872,24 @@ code, pre, kbd, samp, .mono, [data-font="mono"] {
   }
   .workspaceBreadcrumb {
     font-size: 10px;
+  }
+}
+
+
+/* Keep the public developer navigation comfortable on touch screens. */
+@media (max-width: 760px) {
+  .landingNav a,
+  .landingSignIn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .landingHeaderActions .primaryButton {
+    min-height: 44px;
+  }
+}
+@media (max-width: 420px) {
+  .landingHeaderActions .primaryButton {
+    min-height: 44px;
   }
 }
