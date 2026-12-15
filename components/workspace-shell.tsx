@@ -48,6 +48,9 @@ export default function WorkspaceShell({ activePath, title, identity, children }
   useEffect(() => {
     if (!mobileOpen) return;
 
+    const previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const sidebar = mobileSidebarRef.current;
     const firstLink = sidebar?.querySelector<HTMLElement>("a[href], button:not([disabled])");
     firstLink?.focus();
@@ -77,7 +80,10 @@ export default function WorkspaceShell({ activePath, title, identity, children }
     }
 
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousBodyOverflow;
+    };
   }, [mobileOpen]);
 
   useEffect(() => { setMobileOpen(false); }, [pathname]);
