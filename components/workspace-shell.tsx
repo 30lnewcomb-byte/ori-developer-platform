@@ -96,7 +96,7 @@ export default function WorkspaceShell({ activePath, title, identity, children }
     <main className={collapsed ? "workspaceShell isCollapsed" : "workspaceShell"}>
       <a className="workspaceSkipLink" href="#workspace-content">Skip to content</a>
       {mobileOpen && <button className="workspaceScrim" type="button" aria-label="Close navigation menu" onClick={() => { setMobileOpen(false); mobileMenuButtonRef.current?.focus(); }} />}
-      <aside ref={mobileSidebarRef} id="workspace-sidebar" className={mobileOpen ? "workspaceSidebar mobileOpen" : "workspaceSidebar"} role="dialog" aria-modal={mobileOpen ? true : undefined} aria-label="Developer navigation">
+      <aside ref={mobileSidebarRef} id="workspace-sidebar" className={mobileOpen ? "workspaceSidebar mobileOpen" : "workspaceSidebar"} role={mobileOpen ? "dialog" : undefined} aria-modal={mobileOpen ? true : undefined} aria-label="Developer navigation">
         <div className="workspaceSidebarHeader">
           <Link className="workspaceBrand" href="/dashboard" aria-label="Ori Developer Platform overview">
             <span className="workspaceBrandMark">O</span>
