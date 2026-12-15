@@ -2840,3 +2840,30 @@ select:focus-visible {
   .landingCapability { transition: none !important; }
   .landingCapability:hover { transform: none; }
 }
+
+
+/* Final interaction polish: touch targets and unambiguous code typography */
+.workspaceNavItem {
+  min-height: 44px;
+}
+.workspaceMobileMenu {
+  width: 44px;
+  height: 44px;
+}
+code, pre, kbd, samp, .mono, [data-font="mono"] {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0;
+}
+@media (max-width: 420px) {
+  .workspaceIdentityName {
+    display: none;
+  }
+  .workspaceTopbar {
+    gap: 10px;
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+  .workspaceBreadcrumb {
+    font-size: 10px;
+  }
+}
