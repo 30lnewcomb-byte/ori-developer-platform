@@ -2757,3 +2757,86 @@ select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .overviewCard::after, .workspaceNavItem, .vmPanel input, .vmPanel textarea, .vmPanel select { transition: none !important; }
 }
+
+
+/* Public landing page — make implementation states visible without implying readiness */
+.landingPreviewRow {
+  grid-template-columns: 22px 23px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 1px;
+}
+.landingPreviewDetails { align-self: center; }
+.landingPreviewDetails strong { font-size: 10px; }
+.landingPreviewDetails small { max-width: 280px; font-size: 8px; }
+.landingPreviewDetail {
+  display: inline-flex;
+  max-width: 112px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 7px;
+  border: 1px solid #394b5e;
+  border-radius: 5px;
+  background: rgba(90,119,151,.1);
+  color: #b6c9df;
+  font-size: 8px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+}
+.landingPreviewDetail.development,
+.landingPreviewDetail.pending {
+  border-color: #394b5e;
+  background: rgba(90,119,151,.1);
+  color: #b6c9df;
+}
+.landingPreviewDetail.setup {
+  border-color: #66583e;
+  background: rgba(153,122,68,.1);
+  color: #d9c49b;
+}
+.landingPreviewIcon { flex: none; }
+.landingCapability {
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.landingCapability:hover {
+  transform: translateY(-2px);
+  border-color: #49617a;
+  background: #15212d;
+}
+.landingCapabilityStatus {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 4px 7px;
+  border: 1px solid #394b5e;
+  border-radius: 5px;
+  font-size: 8px;
+  font-weight: 650;
+}
+.landingCapabilityStatus.setup {
+  border-color: #66583e;
+  background: rgba(153,122,68,.1);
+  color: #d9c49b;
+}
+.landingHeader a:focus-visible,
+.landingHeroActions a:focus-visible,
+.landingFooter a:focus-visible {
+  outline: 2px solid #8db9ed;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+.landingNav a { transition: color .15s ease; }
+.landingHeroActions .primaryButton { box-shadow: 0 5px 18px rgba(47,111,185,.16); }
+@media (max-width: 760px) {
+  .landingPreviewRow { grid-template-columns: 20px 22px minmax(0, 1fr) auto; }
+  .landingPreviewDetail { max-width: 104px; }
+}
+@media (max-width: 520px) {
+  .landingPreviewRow { grid-template-columns: 20px 22px minmax(0, 1fr); }
+  .landingPreviewDetail { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landingCapability { transition: none !important; }
+  .landingCapability:hover { transform: none; }
+}
