@@ -17,7 +17,7 @@ function isWorkspacePath(value: unknown): value is string {
   return typeof value === "string" &&
     value.length > 0 &&
     value.length <= 300 &&
-    !value.includes("\\0") &&
+    !value.includes("\0") &&
     !value.startsWith("/") &&
     !value.split(/[\\/]/).includes("..");
 }
@@ -163,7 +163,7 @@ export async function POST(request: Request) {
       }
       const args = payload.args === undefined ? [] : payload.args;
       if (!Array.isArray(args) || args.length > 32 ||
-          !args.every((value) => typeof value === "string" && value.length <= 1000 && !value.includes("\\0"))) {
+          !args.every((value) => typeof value === "string" && value.length <= 1000 && !value.includes("\0"))) {
         return NextResponse.json({ error: "Invalid command arguments." }, { status: 400 });
       }
       if ((payload.command === "python" || payload.command === "python3") &&
