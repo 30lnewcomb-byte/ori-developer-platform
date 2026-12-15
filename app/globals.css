@@ -2274,3 +2274,382 @@ select:focus-visible {
   .vmMetricRows > div { grid-template-columns: 1fr 1fr; }
   .vmToolbar { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Workspace UI system — refined navigation, hierarchy, and responsive surfaces */
+.workspaceShell {
+  --workspace-bg: #0d1218;
+  --workspace-sidebar: #101720;
+  --workspace-panel: #151e28;
+  --workspace-panel-hover: #192532;
+  --workspace-border: #293747;
+  --workspace-muted: #9aa9ba;
+  --workspace-faint: #738397;
+  --workspace-accent: #8dbaf0;
+  grid-template-columns: 264px minmax(0, 1fr);
+  background: var(--workspace-bg);
+}
+.workspaceShell.isCollapsed { grid-template-columns: 76px minmax(0, 1fr); }
+.workspaceSkipLink {
+  position: fixed;
+  z-index: 100;
+  top: 10px;
+  left: 10px;
+  transform: translateY(-150%);
+  padding: 10px 14px;
+  border: 1px solid #719ed0;
+  border-radius: 7px;
+  background: #17283b;
+  color: #f4f8fd;
+  font-size: 12px;
+}
+.workspaceSkipLink:focus { transform: translateY(0); }
+.workspaceSidebar {
+  padding: 19px 12px 15px;
+  border-right: 1px solid #263341;
+  background: var(--workspace-sidebar);
+  scrollbar-color: #35475b transparent;
+  scrollbar-width: thin;
+}
+.workspaceSidebarHeader {
+  min-height: 57px;
+  padding: 0 4px 15px 6px;
+  border-bottom-color: #273544;
+}
+.workspaceBrand { gap: 11px; }
+.workspaceBrandMark {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #405c7b;
+  border-radius: 9px;
+  background: #1b2a3b;
+  color: #e1efff;
+  font-size: 18px;
+}
+.workspaceBrandCopy {
+  color: #edf3fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.workspaceBrandCopy small {
+  margin-top: 4px;
+  color: #8394a8;
+  font-size: 7px;
+  letter-spacing: .15em;
+}
+.workspaceCollapseButton {
+  width: 29px;
+  height: 29px;
+  border: 1px solid #2e3b49;
+  border-radius: 7px;
+  background: #151f2a;
+  color: #aab8c8;
+  font-size: 17px;
+}
+.workspaceCollapseButton:hover { border-color: #57769a; background: #1b2a39; color: #fff; }
+.workspaceNavigation { gap: 23px; padding: 23px 0 18px; }
+.workspaceNavGroup { gap: 8px; }
+.workspaceNavGroupLabel {
+  padding: 0 10px;
+  color: #77899d;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .14em;
+}
+.workspaceNavItems { gap: 3px; }
+.workspaceNavItem {
+  position: relative;
+  min-height: 41px;
+  gap: 12px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #a9b6c5;
+  font-size: 12px;
+  font-weight: 560;
+}
+.workspaceNavItem:hover {
+  border-color: #293b4d;
+  background: #172330;
+  color: #eef4fb;
+}
+.workspaceNavItem.active {
+  border-color: #344c66;
+  background: #1b2a3b;
+  color: #eff6ff;
+  box-shadow: inset 2px 0 0 #83b4ef;
+}
+.workspaceNavIcon {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  place-items: center;
+  color: #8fa2b7;
+}
+.workspaceNavIconSvg { display: block; width: 17px; height: 17px; }
+.workspaceNavItem.active .workspaceNavIcon { color: #b9d9fc; }
+.workspaceSidebarBottom {
+  gap: 7px;
+  padding: 14px 10px 3px;
+  border-top-color: #273544;
+}
+.workspaceEnvironment {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #9eafc1;
+  font-size: 8px;
+  letter-spacing: .1em;
+}
+.workspaceEnvironmentDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8da8c6;
+  box-shadow: 0 0 0 3px rgba(141,168,198,.12);
+}
+.workspaceSidebarCaption { color: #77889b; font-size: 10px; }
+.workspaceSidebarGithub {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+  color: #9eb8d4;
+  font-size: 10px;
+}
+.workspaceSidebarGithub:hover { color: #e5f1ff; }
+.workspaceSidebarGithub .workspaceNavIconSvg { width: 13px; height: 13px; }
+.workspaceMain { min-width: 0; background: #0e141b; }
+.workspaceTopbar {
+  min-height: 65px;
+  padding: 0 clamp(20px, 3.2vw, 44px);
+  border-bottom: 1px solid #263341;
+  background: rgba(14, 20, 27, .92);
+  backdrop-filter: blur(16px);
+}
+.workspaceBreadcrumb { gap: 10px; color: #8494a7; font-size: 11px; }
+.workspaceBreadcrumbDivider { color: #4d6074; }
+.workspaceBreadcrumb strong { color: #e4edf7; font-weight: 600; }
+.workspaceIdentity { gap: 13px; }
+.workspaceIdentityName {
+  max-width: 180px;
+  overflow: hidden;
+  color: #9eacbc;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspaceProductLink {
+  display: inline-flex;
+  min-height: 33px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid #34485e;
+  border-radius: 7px;
+  color: #c5d9ef;
+  font-size: 10px;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.workspaceProductLink:hover { border-color: #5b7da2; background: #192838; color: #fff; }
+.workspaceProductLink .workspaceNavIconSvg { width: 13px; height: 13px; }
+.workspaceMobileMenu {
+  width: 36px;
+  height: 36px;
+  border-color: #344354;
+  background: #151f2a;
+  color: #dce7f3;
+}
+.workspaceShell #workspace-content { min-width: 0; outline: none; }
+.workspaceShell .consoleContent {
+  width: min(100%, 1480px);
+  padding: 43px clamp(22px, 4vw, 58px) 38px;
+}
+.workspaceShell .consolePageHeading { margin-bottom: 29px; }
+.workspaceShell .consolePageHeading h1 {
+  margin-top: 9px;
+  color: #f0f4f9;
+  font-size: clamp(32px, 3.5vw, 43px);
+  font-weight: 620;
+  letter-spacing: -.052em;
+  line-height: 1.08;
+}
+.workspaceShell .consoleEyebrow {
+  color: #91b5dc;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+.workspaceShell .consoleSubtitle {
+  max-width: 720px;
+  color: #a4b1bf;
+  font-size: 13px;
+  line-height: 1.72;
+}
+.workspaceShell .consoleFooter {
+  margin-top: 43px;
+  padding-top: 17px;
+  border-top-color: #273442;
+  color: #7e8ea0;
+  font-size: 10px;
+}
+.workspaceShell button,
+.workspaceShell a { -webkit-tap-highlight-color: transparent; }
+.workspaceShell a:focus-visible,
+.workspaceShell button:focus-visible {
+  outline: 2px solid #8dbaf0;
+  outline-offset: 3px;
+}
+.overviewStatus {
+  position: relative;
+  gap: 15px;
+  padding: 18px 20px;
+  border-color: #3b4d61;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #182535, #151f2a 72%);
+}
+.overviewStatus::before {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: #86add9;
+  content: "";
+}
+.overviewStatusIcon {
+  width: 32px;
+  height: 32px;
+  border-color: #526d8a;
+  background: #1d3044;
+  color: #d1e4fa;
+}
+.overviewStatusCopy strong { font-size: 12px; font-weight: 650; }
+.overviewStatusCopy p { max-width: 790px; color: #a8b6c5; font-size: 11px; line-height: 1.65; }
+.overviewStatusLabel {
+  padding: 6px 8px;
+  border-color: #6a5b40;
+  background: rgba(163,128,69,.09);
+  color: #d9c69f;
+  font-size: 8px;
+}
+.overviewSectionHeading { margin: 35px 0 15px; }
+.overviewSectionHeading h2 { font-size: 18px; letter-spacing: -.025em; }
+.overviewSectionHeading p { color: #94a2b2; font-size: 11px; }
+.overviewSectionHeading > span { color: #8393a5; font-size: 9px; }
+.overviewGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.overviewCard {
+  min-height: 188px;
+  padding: 18px;
+  border-color: #2d3b49;
+  border-radius: 9px;
+  background: #141d27;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.overviewCard:hover {
+  transform: translateY(-2px);
+  border-color: #526d89;
+  background: #192633;
+}
+.overviewCardTop > span:first-child { color: #8296ac; font-size: 9px; }
+.overviewCardStatus {
+  padding: 5px 7px;
+  border-color: #3a4b5e;
+  background: #182533;
+  color: #b8c9db;
+  font-size: 8px;
+  line-height: 1.3;
+}
+.overviewCard h3 {
+  margin: 22px 0 6px;
+  color: #edf3fa;
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -.025em;
+}
+.overviewCard p { color: #a0adbb; font-size: 11px; line-height: 1.65; }
+.overviewCardAction {
+  padding-top: 19px;
+  color: #b3cdec;
+  font-size: 10px;
+  font-weight: 600;
+}
+.overviewNext {
+  margin-top: 18px;
+  padding: 20px 21px;
+  border-color: #2e3d4c;
+  border-radius: 10px;
+  background: #121b24;
+}
+.overviewNext h2 { font-size: 17px; letter-spacing: -.025em; }
+.overviewNext p { color: #a0adbb; font-size: 11px; line-height: 1.7; }
+.consoleResourceCard {
+  border-color: #2d3b49;
+  border-radius: 9px;
+  background: #141d27;
+}
+.apiEndpointCard, .apiAuthGrid article, .workspaceDocsLink, .accountSettingsPanel {
+  border-color: #2d3b49;
+  background: #141d27;
+}
+.apiCode { border-color: #2b3a49; background: #0b1118; }
+.vmPanel, .vmProfileSection, .vmToolbar { border-color: #2d3b49; background: #141d27; }
+
+@media (max-width: 1100px) {
+  .overviewGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .workspaceShell, .workspaceShell.isCollapsed { display: block; }
+  .workspaceSidebar {
+    position: fixed;
+    z-index: 42;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(292px, calc(100vw - 48px));
+    height: 100dvh;
+    padding: 18px 13px 16px;
+    transform: translateX(-105%);
+    transition: transform .2s ease;
+    box-shadow: 18px 0 54px rgba(0,0,0,.38);
+  }
+  .workspaceSidebar.mobileOpen { transform: translateX(0); }
+  .workspaceSidebarHeader { justify-content: space-between !important; padding: 0 4px 15px 6px !important; }
+  .workspaceBrandCopy, .workspaceNavGroupLabel, .workspaceNavText, .workspaceSidebarBottom { display: initial !important; }
+  .workspaceNavGroupLabel { display: block !important; }
+  .workspaceNavText { display: inline !important; }
+  .workspaceNavItem { justify-content: flex-start !important; padding: 0 11px !important; }
+  .workspaceCollapseButton { display: none; }
+  .workspaceNavigation { gap: 21px !important; padding-top: 22px !important; }
+  .workspaceTopbar { min-height: 61px; padding: 0 16px; }
+  .workspaceMobileMenu { display: inline-flex; }
+  .workspaceIdentityName, .workspaceProductLink { display: none; }
+  .workspaceScrim {
+    position: fixed;
+    z-index: 41;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgba(3,8,13,.66);
+    cursor: pointer;
+  }
+  .workspaceShell .consoleContent { padding: 31px 19px 27px; }
+}
+@media (max-width: 620px) {
+  .overviewGrid { grid-template-columns: 1fr; gap: 10px; }
+  .overviewCard { min-height: 160px; }
+  .workspaceShell .consolePageHeading { align-items: flex-start; flex-direction: column; }
+  .overviewStatus { align-items: flex-start; flex-wrap: wrap; }
+  .overviewStatusLabel { margin-left: 47px; }
+  .overviewNext { align-items: flex-start; flex-direction: column; gap: 15px; }
+  .overviewNext .quietButton { width: 100%; }
+  .workspaceShell .consoleFooter { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspaceSidebar, .workspaceNavItem, .overviewCard { transition: none !important; }
+  .overviewCard:hover { transform: none; }
+}
