@@ -2085,3 +2085,82 @@ select:focus-visible {
   .systemLoadingBar, .systemLoadingLine { animation: systemPulse 1.5s ease-in-out infinite alternate; }
   @keyframes systemPulse { from { opacity: .55; } to { opacity: 1; } }
 }
+
+/* Ori Developer Platform workspace visual refinement */
+body {
+  background-image:
+    radial-gradient(ellipse at 82% 0%, rgba(70, 119, 177, .09), transparent 34%),
+    linear-gradient(180deg, rgba(18, 29, 42, .22), transparent 360px);
+  background-attachment: fixed;
+}
+.workspaceSidebar {
+  box-shadow: 10px 0 38px rgba(0, 0, 0, .10);
+  overscroll-behavior: contain;
+}
+.workspaceNavItem {
+  min-height: 42px;
+  border-radius: 9px;
+}
+.workspaceNavItem.active {
+  box-shadow: inset 2px 0 0 #8cbdf2, 0 5px 18px rgba(0, 0, 0, .10);
+}
+.workspaceTopbar, .consoleTopbar {
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .10);
+}
+.workspaceMobileMenu {
+  min-width: 42px;
+  min-height: 42px;
+  border-radius: 10px;
+}
+.landingHeader {
+  backdrop-filter: blur(16px);
+}
+.landingNav a,
+.landingSignIn,
+.landingTextLink,
+.publicDocsHeader nav a {
+  transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+}
+.landingCapability,
+.landingWorkspacePreview,
+.overviewCard,
+.apiEndpointCard,
+.projectsListItem,
+.publicDocsLink {
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.landingCapability:hover,
+.overviewCard:hover,
+.apiEndpointCard:hover {
+  border-color: #49627d;
+  box-shadow: 0 15px 34px rgba(0, 0, 0, .16);
+}
+.projectsListItem:hover,
+.publicDocsLink:hover {
+  border-color: #405a76;
+  background-color: rgba(35, 54, 76, .28);
+}
+:where(.landing a, .landing button, .workspaceShell a, .workspaceShell button, .console a, .console button):focus-visible {
+  outline: 2px solid #9bc7fb;
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .workspaceMobileMenu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .workspaceTopbar { gap: 10px; }
+  .workspaceNavItem { min-height: 44px; }
+  .landingNav a { min-height: 40px; display: inline-flex; align-items: center; }
+  .landingHeaderActions .primaryButton { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landingCapability,
+  .landingWorkspacePreview,
+  .overviewCard,
+  .apiEndpointCard,
+  .projectsListItem,
+  .publicDocsLink { transition: none !important; }
+  .overviewCard:hover { transform: none; }
+}
